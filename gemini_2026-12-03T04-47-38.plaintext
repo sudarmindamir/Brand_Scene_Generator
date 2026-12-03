@@ -1,0 +1,5 @@
+nama-skill/
+├── SKILL.md          # Wajib: Metadata (YAML frontmatter) + alur kerja utama
+├── references/       # Opsional: Aturan detail, checklist, atau contoh output
+├── scripts/          # Opsional: Skrip Python/Bash untuk proses yang harus 100% akurat
+└── assets/           # Opsional: Template file, schema JSON, atau aset statis
