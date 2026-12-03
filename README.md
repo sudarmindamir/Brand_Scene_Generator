@@ -253,3 +253,330 @@ Brand_Scene_Generator/
     ├── scrape_moodboard.py
     └── render_board.py
 ```
+
+## Panduan pemula langkah demi langkah
+
+Bagian ini menjelaskan alur dari kosong sampai board terbuka di browser. Ikuti bagian yang sesuai: **web chat** jika hanya ingin membuat ide, atau **Antigravity/CLI** jika ingin menyimpan file dan menjalankan skrip di komputer.
+
+### Kenali file yang dipakai
+
+- `SKILL.md` memberi AI langkah kerja untuk mengubah brief menjadi scene list.
+- `references/` berisi aturan variasi visual dan contoh.
+- `scripts/scrape_moodboard.py` mencari dan memeriksa gambar berdasarkan kata kunci.
+- `scripts/render_board.py` membuat board HTML dari data gambar.
+- `scenes_keywords.json` adalah file data kerja yang akan Anda buat sendiri. File ini bukan bagian wajib repo sebelum Anda mulai.
+- `scene-list-board.html` adalah hasil akhir yang dibuka di browser.
+
+Urutan singkatnya: **isi brief → buat scene list → simpan sebagai JSON → cari gambar → buat HTML → buka HTML**.
+
+### Siapkan brief pertama
+
+Salin formulir ini ke Notes atau dokumen teks. Ganti contoh di dalam kurung siku. Kalau belum tahu jawabannya, tulis `belum tahu`.
+
+```text
+Nama brand:
+Kategori brand:
+Produk atau layanan:
+Siapa audiensnya:
+Apa yang dibutuhkan audiens:
+Apa pembeda brand:
+Tujuan komunikasi:
+Jumlah scene yang diinginkan:
+Gaya visual yang disukai:
+Hal yang harus ditampilkan:
+Hal yang harus dihindari:
+```
+
+Contoh isian:
+
+```text
+Nama brand: Northstar Coffee
+Kategori brand: Kopi specialty
+Produk atau layanan: Biji kopi lokal untuk diseduh di rumah
+Siapa audiensnya: Pekerja muda di Jakarta
+Apa yang dibutuhkan audiens: Kopi enak yang mudah dibuat sebelum bekerja
+Apa pembeda brand: Biji dibeli dari petani kecil dan disangrai secara lokal
+Tujuan komunikasi: Membuat orang mengenal brand
+Jumlah scene yang diinginkan: 9
+Gaya visual yang disukai: Foto editorial alami, hangat, terasa dekat
+Hal yang harus ditampilkan: Petani, proses sangrai, dan momen minum kopi
+Hal yang harus dihindari: Kemasan menjadi fokus utama di semua gambar
+```
+
+## Web chat biasa: Gemini atau ChatGPT
+
+Web chat cocok untuk menyusun strategi dan scene tanpa memasang program. AI mungkin tidak bisa menjalankan skrip Python di komputer Anda. Kalau begitu, gunakan web chat untuk membuat scene dan JSON, lalu jalankan dua skrip dari CLI seperti dijelaskan di bagian berikut.
+
+### Langkah 1: buka chat
+
+1. Buka [Gemini](https://gemini.google.com/) atau [ChatGPT](https://chatgpt.com/).
+2. Mulai percakapan baru.
+3. Jika ada pilihan pencarian web, aktifkan saat Anda ingin AI membuka tautan GitHub atau mencari referensi.
+4. Salin prompt pertama di bawah ini.
+5. Ganti bagian `BRIEF BRAND` dengan formulir yang sudah Anda isi.
+6. Kirim prompt.
+
+Prompt pertama untuk ditempel di Gemini atau ChatGPT:
+
+```text
+Saya baru pertama kali memakai Brand Scene Generator. Tolong pandu saya dengan bahasa Indonesia yang sederhana dan langkah demi langkah.
+
+Gunakan skill dari repository publik ini:
+https://github.com/sudarmindamir/Brand_Scene_Generator
+
+Baca instruksi dan referensi ini sebelum membuat hasil:
+https://raw.githubusercontent.com/sudarmindamir/Brand_Scene_Generator/main/SKILL.md
+https://raw.githubusercontent.com/sudarmindamir/Brand_Scene_Generator/main/references/visual-highlights-matrix.md
+https://raw.githubusercontent.com/sudarmindamir/Brand_Scene_Generator/main/references/few-shot-datasets.md
+
+Kalau Anda tidak bisa membuka tautan, katakan dengan jelas file mana yang perlu saya unggah. Jangan mengatakan sudah membaca file jika Anda belum bisa membukanya.
+
+BRIEF BRAND:
+Nama brand: Northstar Coffee
+Kategori brand: Kopi specialty
+Produk atau layanan: Biji kopi lokal untuk diseduh di rumah
+Siapa audiensnya: Pekerja muda di Jakarta
+Apa yang dibutuhkan audiens: Kopi enak yang mudah dibuat sebelum bekerja
+Apa pembeda brand: Biji dibeli dari petani kecil dan disangrai secara lokal
+Tujuan komunikasi: Membuat orang mengenal brand
+Jumlah scene yang diinginkan: 9
+Gaya visual yang disukai: Foto editorial alami, hangat, terasa dekat
+Hal yang harus ditampilkan: Petani, proses sangrai, dan momen minum kopi
+Hal yang harus dihindari: Kemasan menjadi fokus utama di semua gambar
+
+Tolong kerjakan seperti ini:
+1. Jelaskan strategi brand dengan kata-kata sederhana.
+2. Buat scene list sesuai urutan langkah dalam SKILL.md.
+3. Untuk setiap scene, beri judul, tahap perjalanan brand, deskripsi gambar, nilai brand yang terlihat, Visual Storytelling Highlight, dan kata kunci pencarian gambar dalam bahasa Inggris.
+4. Periksa apakah terlalu banyak scene yang terlihat mirip. Kalau ada, perbaiki.
+5. Setelah saya setuju dengan scene list, buat versi JSON valid yang bisa disimpan sebagai scenes_keywords.json untuk skrip di repo.
+6. Untuk langkah JSON, keluarkan JSON saja. Jangan gunakan tanda ``` dan jangan beri kalimat di luar JSON.
+7. Jangan bilang Anda sudah menjalankan skrip Python atau membuat file lokal kecuali Anda memang punya alat yang melakukannya.
+```
+
+### Langkah 2: baca hasil dan minta perubahan
+
+Jangan buru-buru membuat board. Baca scene satu per satu. Kalau ada yang tidak sesuai, kirim koreksi, misalnya:
+
+```text
+Scene nomor 4 dan 5 terasa sama. Tolong ubah scene 5 supaya menunjukkan sisi lain dari pengalaman pelanggan. Jangan mengubah pesan utama brand.
+```
+
+Kalau hasilnya terlalu umum:
+
+```text
+Tolong buat setiap deskripsi lebih mudah dibayangkan. Sebutkan siapa yang terlihat, apa yang sedang dilakukan, di mana lokasinya, dan suasana fotonya. Hindari kalimat seperti “menampilkan kualitas dan kepercayaan” tanpa menjelaskan apa yang terlihat di gambar.
+```
+
+Setelah scene list terasa cocok, minta AI mengeluarkan JSON dengan prompt nomor 5 sampai 6 di atas, atau gunakan prompt ini:
+
+```text
+Sekarang ubah scene list yang sudah kita setujui menjadi JSON valid untuk scripts/scrape_moodboard.py dan scripts/render_board.py. Ikuti contoh struktur dalam README.md. Setiap scene harus punya title, description, highlight, activated_value, dan keyword. Tulis keyword dalam bahasa Inggris. Keluarkan JSON saja tanpa code fence atau penjelasan.
+```
+
+### Langkah 3: simpan jawaban JSON sebagai file
+
+Simpan file di folder kerja Anda, dengan nama tepat `scenes_keywords.json`.
+
+**Di macOS dengan TextEdit:**
+
+1. Buka TextEdit.
+2. Pilih **Format → Make Plain Text**. Ini penting supaya file tidak tersimpan sebagai dokumen format kaya.
+3. Tempel JSON dari AI.
+4. Pilih **File → Save**.
+5. Beri nama `scenes_keywords.json`.
+6. Pilih folder kerja proyek sebagai tempat menyimpan.
+7. Jika TextEdit menanyakan apakah ingin menambahkan `.txt`, pilih untuk tetap memakai `.json`. Pastikan nama akhir bukan `scenes_keywords.json.txt`.
+
+**Di Windows dengan Notepad:**
+
+1. Buka Notepad.
+2. Tempel JSON dari AI.
+3. Pilih **File → Save As**.
+4. Isi nama file dengan `scenes_keywords.json`.
+5. Pada **Save as type**, pilih **All files**.
+6. Pilih encoding **UTF-8** jika pilihan itu tersedia.
+7. Simpan di folder kerja proyek. Pastikan namanya bukan `scenes_keywords.json.txt`.
+
+**Di editor seperti VS Code:**
+
+1. Buka folder kerja proyek.
+2. Pilih **New File**.
+3. Ketik `scenes_keywords.json` sebagai nama file.
+4. Tempel JSON dan tekan **Save**.
+
+Periksa awal dan akhir file. Isinya harus dimulai dengan `{` dan berakhir dengan `}`. Jangan simpan tanda pagar tiga seperti `` ```json `` dari jawaban AI.
+
+## Pakai di Antigravity
+
+Antigravity dapat memakai skill sebagai instruksi yang dikenali otomatis. Untuk cara ini, letakkan repo skill di `.agents/skills/brand-scene-generator/`. Antigravity mendeteksi skill lokal dari folder tersebut, dan Anda dapat memanggilnya dengan `/brand-scene-generator`. Lihat [panduan resmi Agent Skills](https://antigravity.google/docs/skills) dan [panduan resmi memulai Antigravity](https://antigravity.google/docs/getting-started) untuk nama menu terbaru.
+
+Kalau Antigravity belum terpasang, buka [halaman unduh resmi](https://antigravity.google/download), pilih installer untuk komputer Anda, pasang, lalu buka aplikasinya dan masuk dengan akun Google. Langkah di bawah ini memakai aplikasi Antigravity atau IDE-nya. Instalasi aplikasi bisa berbeda sedikit menurut macOS, Windows, atau Linux.
+
+### Langkah 1: buat folder kerja
+
+Folder kerja adalah tempat menyimpan JSON, hasil pencarian gambar, dan HTML. Contoh di bawah memakai folder `northstar-coffee-board`.
+
+**macOS atau Linux, buka Terminal lalu jalankan:**
+
+```bash
+mkdir -p ~/Projects/northstar-coffee-board/.agents/skills
+cd ~/Projects/northstar-coffee-board/.agents/skills
+git clone https://github.com/sudarmindamir/Brand_Scene_Generator.git brand-scene-generator
+```
+
+**Windows, buka PowerShell lalu jalankan:**
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\Projects\northstar-coffee-board\.agents\skills"
+Set-Location "$HOME\Projects\northstar-coffee-board\.agents\skills"
+git clone https://github.com/sudarmindamir/Brand_Scene_Generator.git brand-scene-generator
+```
+
+Sekarang file `SKILL.md` ada di dalam folder skill. File JSON dan HTML nanti disimpan di folder utama `northstar-coffee-board`, bukan di dalam folder skill.
+
+### Langkah 2: buka folder kerja di Antigravity
+
+1. Buka Antigravity.
+2. Buat project baru atau pilih **Add Folder** untuk membuka folder `northstar-coffee-board`.
+3. Beri akses workspace jika Antigravity menanyakan apakah Anda memercayai folder tersebut. Pilih hanya folder yang Anda kenal.
+4. Buka panel Agent.
+5. Mulai percakapan baru.
+6. Ketik `/brand-scene-generator`. Pilih skill jika daftar pilihan muncul.
+7. Jika skill belum muncul, buka menu **Customizations** untuk memeriksa skill yang ditemukan, lalu mulai percakapan baru setelah folder skill tersedia.
+
+### Langkah 3: kirim prompt awal di Antigravity
+
+Salin prompt ini ke panel Agent. Ganti isi brief dengan brand Anda.
+
+```text
+/brand-scene-generator
+
+Saya baru pertama kali memakai skill ini. Kerjakan perlahan dan jelaskan hasil dengan bahasa Indonesia yang sederhana.
+
+Gunakan SKILL.md dan kedua file di references/ dalam skill ini. Ikuti keenam langkahnya secara berurutan.
+
+BRIEF BRAND:
+Nama brand: Northstar Coffee
+Kategori brand: Kopi specialty
+Produk atau layanan: Biji kopi lokal untuk diseduh di rumah
+Siapa audiensnya: Pekerja muda di Jakarta
+Apa yang dibutuhkan audiens: Kopi enak yang mudah dibuat sebelum bekerja
+Apa pembeda brand: Biji dibeli dari petani kecil dan disangrai secara lokal
+Tujuan komunikasi: Membuat orang mengenal brand
+Jumlah scene yang diinginkan: 9
+Gaya visual yang disukai: Foto editorial alami, hangat, terasa dekat
+Hal yang harus ditampilkan: Petani, proses sangrai, dan momen minum kopi
+Hal yang harus dihindari: Kemasan menjadi fokus utama di semua gambar
+
+Untuk sekarang, buat strategi dan scene list dulu. Jangan menjalankan skrip atau mengubah file. Setelah scene list selesai, tanyakan apakah saya setuju sebelum membuat file JSON.
+```
+
+Meminta persetujuan scene list dulu memudahkan Anda memperbaiki ide sebelum AI menyimpan file.
+
+### Langkah 4: minta Antigravity menyimpan JSON
+
+Setelah Anda setuju dengan scene list, kirim:
+
+```text
+Saya setuju dengan scene list. Buat file scenes_keywords.json di folder utama workspace ini, sejajar dengan folder .agents. Gunakan JSON valid yang sesuai dengan contoh README.md. Jangan menimpa file lain. Setelah menyimpan, beri tahu nama file dan tampilkan ringkasan jumlah scene.
+```
+
+Lihat panel Files atau Explorer. Pastikan `scenes_keywords.json` muncul di folder utama. Buka file itu dan pastikan datanya terlihat benar.
+
+### Langkah 5: minta Antigravity menjalankan skrip
+
+Kirim prompt ini:
+
+```text
+Baca --help untuk scripts/scrape_moodboard.py dan scripts/render_board.py di folder skill. Lalu jalankan scraper memakai scenes_keywords.json di folder utama workspace, simpan hasilnya sebagai scraped_moodboard.json di folder utama. Setelah selesai dan hasil JSON tersedia, jalankan renderer dan simpan scene-list-board.html di folder utama. Jangan mengubah file sumber skill. Jika ada perintah yang meminta izin, jelaskan perintahnya sebelum saya menyetujuinya.
+```
+
+Jika Antigravity tidak menemukan lokasi skrip, kirim lokasi lengkapnya:
+
+```text
+Lokasi skrip adalah .agents/skills/brand-scene-generator/scripts/. File input ada di folder utama workspace.
+```
+
+Antigravity CLI dan IDE dapat meminta izin sebelum menjalankan perintah. Baca nama perintahnya, lalu setujui jika perintah itu memang menjalankan skrip di folder kerja yang Anda pilih.
+
+### Langkah 6: buka dan periksa board
+
+1. Cari `scene-list-board.html` di panel Files.
+2. Klik kanan file itu dan pilih **Reveal in Finder** atau **Show in Explorer**, jika tersedia.
+3. Klik dua kali file HTML untuk membukanya di browser.
+4. Periksa judul, teks, dan gambar.
+5. Jika gambar kurang cocok, ubah `keyword` untuk scene tersebut di `scenes_keywords.json`.
+6. Minta Antigravity menjalankan ulang scraper dan renderer.
+7. Untuk PDF, buka HTML di browser, tekan **Print**, lalu pilih **Save as PDF**.
+
+### Pakai Antigravity CLI dari Terminal
+
+Antigravity CLI bernama `agy`. Jika belum terpasang, buka Terminal di macOS/Linux atau PowerShell di Windows dan ikuti perintah installer di [panduan CLI resmi](https://antigravity.google/docs/getting-started). Perintah saat panduan ini ditulis:
+
+**macOS atau Linux:**
+
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+**Windows PowerShell:**
+
+```powershell
+irm https://antigravity.google/cli/install.ps1 | iex
+```
+
+Setelah installer selesai, tutup dan buka lagi Terminal atau PowerShell, lalu periksa:
+
+```bash
+agy --version
+```
+
+Jika versi muncul, masuk ke folder kerja dan mulai sesi:
+
+```bash
+cd ~/Projects/northstar-coffee-board
+agy
+```
+
+Saat kotak prompt muncul, panggil `/brand-scene-generator` dan tempel prompt Antigravity di atas. Perintah `agy` membuka sesi interaktif. Antigravity juga menyediakan `agy -i "prompt"` untuk membuka sesi dengan prompt awal, tetapi untuk pemula sesi interaktif lebih mudah karena Anda dapat meninjau setiap langkah. Lihat [panduan CLI resmi](https://antigravity.google/docs/cli/getting-started).
+
+## Jalankan skrip secara manual tanpa meminta AI menjalankannya
+
+Gunakan bagian ini jika Anda lebih nyaman menyalin perintah sendiri ke Terminal atau PowerShell. Pastikan `scenes_keywords.json` sudah ada di folder kerja.
+
+**macOS atau Linux:**
+
+```bash
+cd ~/Projects/northstar-coffee-board
+python3 .agents/skills/brand-scene-generator/scripts/scrape_moodboard.py \
+  --input scenes_keywords.json \
+  --output scraped_moodboard.json \
+  --per-query 2
+
+python3 .agents/skills/brand-scene-generator/scripts/render_board.py \
+  --input scraped_moodboard.json \
+  --output scene-list-board.html
+
+open scene-list-board.html
+```
+
+**Windows PowerShell:**
+
+```powershell
+Set-Location "$HOME\Projects\northstar-coffee-board"
+py .agents\skills\brand-scene-generator\scripts\scrape_moodboard.py --input scenes_keywords.json --output scraped_moodboard.json --per-query 2
+py .agents\skills\brand-scene-generator\scripts\render_board.py --input scraped_moodboard.json --output scene-list-board.html
+Start-Process .\scene-list-board.html
+```
+
+Kalau perintah `python3` atau `py` tidak ditemukan, pasang Python 3 terlebih dahulu. Kedua skrip memakai standard library Python, jadi tidak perlu memasang paket dengan `pip`.
+
+## Kalau ada masalah
+
+- **Gemini atau ChatGPT tidak bisa membuka file:** unduh ZIP repo dari GitHub, ekstrak, lalu unggah `SKILL.md` dan folder `references/` ke chat. Jika ingin AI memeriksa skrip juga, unggah folder `scripts/`.
+- **Skill tidak muncul di Antigravity:** pastikan letaknya `.agents/skills/brand-scene-generator/SKILL.md`, nama folder dan `name` di YAML sama-sama `brand-scene-generator`, lalu mulai percakapan baru.
+- **JSON tidak bisa dibaca:** pastikan file bernama `scenes_keywords.json`, bukan `.txt`, tidak memiliki code fence, dan kurung kurawalnya berpasangan.
+- **Scraper tidak mendapat cukup gambar:** coba kata kunci bahasa Inggris yang lebih spesifik. Hasil pencarian dapat berubah.
+- **Board tidak terbuka:** pastikan `scene-list-board.html` dibuat di folder kerja dan ukuran file tidak nol.
+- **AI mengatakan skrip sudah jalan tetapi file tidak ada:** minta AI menunjukkan lokasi file yang dibuat. Anda juga dapat menjalankan perintah manual di atas dari Terminal.
