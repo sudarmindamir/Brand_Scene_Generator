@@ -2,6 +2,8 @@
 
 `brand-scene-generator` adalah Agent Skill untuk mengubah brief brand berbahasa Inggris menjadi scene list berbasis strategi, audit **Visual Storytelling Highlights**, dan visual board perjalanan brand dari A ke Z. Skill ini berisi alur kerja 6 langkah, referensi, scraper gambar, dan pembuat board HTML.
 
+Lihat [dokumentasi arsitektur](ARCHITECTURE.md) untuk diagram komponen dan aliran data pada mode web chat maupun mode lokal.
+
 ## Pilih cara pakai
 
 | Cara | Perlu instalasi? | Cocok untuk |
