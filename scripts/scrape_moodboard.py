@@ -2,22 +2,20 @@
 """
 Zero-Auth Pinterest Moodboard Scraper for brand-scene-generator.
 
-Reads a JSON file of curated brand journey columns & scene keywords, searches
-for real Pinterest image URLs (i.pinimg.com) with automatic open-web editorial
-fallback, validates HTTP 200 reachability, and writes an enriched JSON ready
-for render_board.py.
+Reads a JSON file of curated brand journey columns & scene keywords, searches for
+real Pinterest image URLs (i.pinimg.com) with automatic open-web editorial fallback,
+validates HTTP 200 reachability, and writes an enriched JSON ready for render_board.py.
 
 Usage:
-    python3 scripts/scrape_moodboard.py \
-        --input scenes_keywords.json \
-        --output scraped_moodboard.json \
-        --per-query 2
+  python3 scripts/scrape_moodboard.py \
+    --input scenes_keywords.json \
+    --output scraped_moodboard.json \
+    --per-query 2
 """
 
 import argparse
 import json
 import re
-import sys
 import time
 import urllib.error
 import urllib.parse
@@ -59,7 +57,9 @@ def is_valid_image_url(url: str, timeout: int = 8) -> bool:
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             ctype = resp.headers.get("Content-Type", "").lower()
-            return resp.status == 200 and ("image" in ctype or url.endswith((".jpg", ".jpeg", ".png", ".webp")))
+            return resp.status == 200 and (
+                "image" in ctype or url.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+            )
     except Exception:
         # Some CDNs reject HEAD; fallback to lightweight ranged GET
         try:
@@ -84,18 +84,19 @@ def search_bing_images(query: str, pinterest_only: bool = True, limit: int = 6) 
     full_query = f"site:pinterest.com {query}" if pinterest_only else f"{query} editorial photography"
     encoded = urllib.parse.quote_plus(full_query)
     url = f"https://www.bing.com/images/search?q={encoded}&form=HDRSC2&first=1"
-    html = fetch_url(url)
-    if not html:
+    html_text = fetch_url(url)
+    if not html_text:
         return []
 
     results: List[Dict[str, str]] = []
     seen = set()
 
-    # Extract JSON-encoded murl (image URL) and purl (source page URL) from Bing image cards
-    matches = re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;.*?purl&quot;:&quot;(https?://[^&]+?)&quot;', html)
+    matches = re.findall(
+        r'murl&quot;:&quot;(https?://[^&]+?)&quot;.*?purl&quot;:&quot;(https?://[^&]+?)&quot;',
+        html_text,
+    )
     if not matches:
-        # Fallback regex for unescaped JSON payloads
-        matches = re.findall(r'"murl":"(https?://[^"]+?)".*?"purl":"(https?://[^"]+?)"', html)
+        matches = re.findall(r'"murl":"(https?://[^"]+?)".*?"purl":"(https?://[^"]+?)"', html_text)
 
     for img_url, page_url in matches:
         img_url = img_url.replace("\\/", "/")
@@ -109,11 +110,13 @@ def search_bing_images(query: str, pinterest_only: bool = True, limit: int = 6) 
         if img_url in seen:
             continue
         seen.add(img_url)
-        results.append({
-            "image_url": img_url,
-            "source_url": page_url,
-            "source": "pinterest" if "pinimg.com" in img_url else "editorial_web",
-        })
+        results.append(
+            {
+                "image_url": img_url,
+                "source_url": page_url,
+                "source": "pinterest" if "pinimg.com" in img_url else "editorial_web",
+            }
+        )
         if len(results) >= limit:
             break
 
@@ -131,7 +134,6 @@ def scrape_for_keyword(keyword: str, per_query: int = 2) -> List[Dict[str, str]]
         if len(validated) >= per_query:
             return validated
 
-    # Fallback if Pinterest yielded fewer than requested
     if len(validated) < per_query:
         fallback_candidates = search_bing_images(keyword, pinterest_only=False, limit=per_query * 4)
         existing_urls = {v["image_url"] for v in validated}
@@ -173,11 +175,13 @@ def main() -> None:
             for img in imgs:
                 if img["image_url"] not in seen_col_urls:
                     seen_col_urls.add(img["image_url"])
-                    col_images.append({
-                        **img,
-                        "caption": scene.get("title", kw),
-                        "keyword": kw,
-                    })
+                    col_images.append(
+                        {
+                            **img,
+                            "caption": scene.get("title", kw),
+                            "keyword": kw,
+                        }
+                    )
                     total_images += 1
             time.sleep(args.delay)
 

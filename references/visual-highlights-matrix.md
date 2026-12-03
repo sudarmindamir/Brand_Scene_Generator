@@ -16,7 +16,6 @@ Use this matrix in **Step 5** to curate raw scenes into a balanced, editorial-gr
 ---
 
 ## Mandatory Curation Rules
-
 1. **40% Cap:** No single highlight category may account for more than **40%** of the final curated scene list.
 2. **Human Anchor:** At least **one** scene must use `Expression` or `Relationship / Interaction`.
 3. **Visual Iconography:** At least **one** scene must use `Environment Storytelling` or `Symbolic Detail / Object`.
